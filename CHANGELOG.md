@@ -1,3 +1,8 @@
+## v8.3.8 — 2026-12-03
+
+- 更新 PSX NAV DATA 為 AIRAC cycle 2612，有效期間為 2026-11-26 至 2026-12-23，按鈕日期更新為 `Cycle Effective 26-Nov-26`。
+- 保留既有 Google Drive 單檔公開唯讀連結，按下按鈕後直接下載 `AIRAC.zip`。
+
 ## v8.3.7 — 2026-11-18
 
 - 將 RCTP 的 AIRPORT ATIS 資料來源改回 ATIS.guru（`https://atis.guru/atis/RCTP`）。
