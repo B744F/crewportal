@@ -3,28 +3,28 @@
     "id": 1,
     "name": "BOT",
     "total_space": null,
-    "remaining_space": 246,
-    "updateTime": "2026-12-04 21:05:26"
+    "remaining_space": 242,
+    "updateTime": "2026-12-04 21:10:49"
   },
   {
     "id": 5,
     "name": "TSA",
     "total_space": null,
-    "remaining_space": 215,
-    "updateTime": "2026-12-04 21:05:33"
+    "remaining_space": 214,
+    "updateTime": "2026-12-04 21:07:39"
   },
   {
     "id": 6,
     "name": "RD1 A",
     "total_space": null,
     "remaining_space": 21,
-    "updateTime": "2026-12-04 21:05:48"
+    "updateTime": "2026-12-04 21:10:37"
   },
   {
     "id": 7,
     "name": "RD1 B",
     "total_space": null,
     "remaining_space": 11,
-    "updateTime": "2026-12-04 21:03:29"
+    "updateTime": "2026-12-04 21:08:45"
   }
 ]
