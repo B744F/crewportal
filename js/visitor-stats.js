@@ -12,12 +12,12 @@
   }
   function nameFor(code){
     const normalized=String(code||"").trim().toUpperCase();
-    if(normalized==="UN")return"未知／未辨識 Unknown / Unrecognized";
+    if(normalized==="UN")return{chinese:"未知／未辨識",english:"Unknown / Unrecognized"};
     try{
       const chineseName=new Intl.DisplayNames(["zh-TW"],{type:"region"}).of(normalized)||normalized;
       const englishName=new Intl.DisplayNames(["en"],{type:"region"}).of(normalized)||normalized;
-      return chineseName===englishName?chineseName:`${chineseName} ${englishName}`;
-    }catch(_e){return normalized}
+      return{chinese:chineseName,english:chineseName===englishName?"":englishName};
+    }catch(_e){return{chinese:normalized,english:""}}
   }
   function timeFor(value){
     const date=new Date(value);
@@ -50,7 +50,11 @@
       const row=document.createElement("tr");
       const nameCell=document.createElement("td");nameCell.className="visitor-country";
       const flag=document.createElement("span");flag.className="visitor-flag";flag.setAttribute("aria-hidden","true");flag.textContent=flagFor(code);
-      const name=document.createElement("span");name.textContent=nameFor(code);
+      const displayNames=nameFor(code);
+      const name=document.createElement("span");name.className="visitor-country-name";
+      const chineseName=document.createElement("span");chineseName.className="visitor-country-name-zh";chineseName.textContent=displayNames.chinese;
+      name.append(chineseName);
+      if(displayNames.english)name.append(document.createTextNode(" "),displayNames.english);
       nameCell.append(flag,name);
       const codeCell=document.createElement("td");codeCell.textContent=code;
       const countCell=document.createElement("td");countCell.className="visitor-count";countCell.textContent=numberFormat.format(Number(country.visitCount)||0);
