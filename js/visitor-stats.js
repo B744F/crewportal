@@ -12,8 +12,12 @@
   }
   function nameFor(code){
     const normalized=String(code||"").trim().toUpperCase();
-    if(normalized==="UN")return"未知／未辨識";
-    try{return new Intl.DisplayNames(["zh-TW"],{type:"region"}).of(normalized)||normalized}catch(_e){return normalized}
+    if(normalized==="UN")return"未知／未辨識 Unknown / Unrecognized";
+    try{
+      const chineseName=new Intl.DisplayNames(["zh-TW"],{type:"region"}).of(normalized)||normalized;
+      const englishName=new Intl.DisplayNames(["en"],{type:"region"}).of(normalized)||normalized;
+      return chineseName===englishName?chineseName:`${chineseName} ${englishName}`;
+    }catch(_e){return normalized}
   }
   function timeFor(value){
     const date=new Date(value);
