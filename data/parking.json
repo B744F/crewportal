@@ -3,8 +3,8 @@
     "id": 1,
     "name": "BOT",
     "total_space": null,
-    "remaining_space": 258,
-    "updateTime": "2026-12-09 21:10:54"
+    "remaining_space": 255,
+    "updateTime": "2026-12-09 21:15:53"
   },
   {
     "id": 5,
@@ -25,6 +25,6 @@
     "name": "RD1 B",
     "total_space": null,
     "remaining_space": 10,
-    "updateTime": "2026-12-09 21:02:55"
+    "updateTime": "2026-12-09 21:12:55"
   }
 ]
