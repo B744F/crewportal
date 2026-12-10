@@ -30,6 +30,28 @@
   let activeSlide=stage.querySelector(".hero-slide.is-active");
   let nextImage=null;
   let timer=null;
+  let christmasSleigh=null;
+
+  function mountChristmasSleigh(){
+    if(christmasSleigh||!christmasActive||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    const sleigh=document.createElement("div");
+    const image=new Image();
+    sleigh.className="christmas-sleigh";
+    sleigh.setAttribute("aria-hidden","true");
+    image.alt="";
+    image.decoding="async";
+    image.fetchPriority="low";
+    image.src="images/santa-sleigh-christmas.webp?v=20261210-2";
+    sleigh.appendChild(image);
+    stage.appendChild(sleigh);
+    christmasSleigh=sleigh;
+  }
+
+  function unmountChristmasSleigh(){
+    if(!christmasSleigh)return;
+    christmasSleigh.remove();
+    christmasSleigh=null;
+  }
 
   function preload(index){
     const image=new Image();
@@ -51,6 +73,8 @@
     christmasActive=shouldUseChristmas;
     window.CREW_PORTAL_CHRISTMAS_HERO_ACTIVE=shouldUseChristmas;
     slides=shouldUseChristmas?christmasSlides:regularSlides;
+    if(shouldUseChristmas)mountChristmasSleigh();
+    else unmountChristmasSleigh();
     activeIndex=0;
     activeSlide.src=slides[0];
     nextImage=null;
@@ -102,6 +126,7 @@
   }
 
   preload(1);
+  mountChristmasSleigh();
   schedule();
   scheduleSeasonSync();
   document.addEventListener("visibilitychange",()=>{
