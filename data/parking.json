@@ -11,20 +11,20 @@
     "name": "TSA",
     "total_space": null,
     "remaining_space": 132,
-    "updateTime": "2026-12-10 15:05:49"
+    "updateTime": "2026-12-10 15:10:51"
   },
   {
     "id": 6,
     "name": "RD1 A",
     "total_space": null,
-    "remaining_space": 1,
-    "updateTime": "2026-12-10 15:05:46"
+    "remaining_space": 0,
+    "updateTime": "2026-12-10 15:10:53"
   },
   {
     "id": 7,
     "name": "RD1 B",
     "total_space": null,
     "remaining_space": 1,
-    "updateTime": "2026-12-10 15:05:47"
+    "updateTime": "2026-12-10 15:10:54"
   }
 ]
