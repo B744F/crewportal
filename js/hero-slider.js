@@ -2,7 +2,7 @@
   const stage=document.getElementById("heroStage");
   if(!stage)return;
 
-  const slides=[
+  const regularSlides=[
     "images/hero.webp?v=20261203-1500",
     "images/hero-a330-300.webp?v=20261203-1500",
     "images/hero-b737-800.webp?v=20261203-1500",
@@ -11,6 +11,19 @@
     "images/hero-a321neo.webp?v=20261203-1500",
     "images/hero-a350-1000.webp?v=20261203-1500"
   ];
+  const christmasSlides=[
+    "images/hero-b747-400-christmas.webp?v=20261210-1",
+    "images/hero-a330-300-christmas.webp?v=20261210-1",
+    "images/hero-b737-800-christmas.webp?v=20261210-1",
+    "images/hero-b777-300er-christmas.webp?v=20261210-1",
+    "images/hero-b787-10-christmas.webp?v=20261210-1",
+    "images/hero-a321neo-christmas.webp?v=20261210-1",
+    "images/hero-a350-1000-christmas.webp?v=20261210-1"
+  ];
+  const christmasHeroStarts=Date.parse("2026-12-01T00:00:00+08:00");
+  const christmasHeroEnds=Date.parse("2026-12-31T00:00:00+08:00");
+  let christmasActive=Boolean(window.CREW_PORTAL_CHRISTMAS_HERO_ACTIVE);
+  let slides=christmasActive?christmasSlides:regularSlides;
   const intervalMs=10_000;
   const fadeMs=2_200;
   let activeIndex=0;
@@ -30,7 +43,27 @@
     timer=window.setTimeout(showNext,intervalMs);
   }
 
+  function syncSeason(){
+    const now=Date.now();
+    const shouldUseChristmas=now>=christmasHeroStarts&&now<christmasHeroEnds;
+    if(shouldUseChristmas===christmasActive)return false;
+
+    christmasActive=shouldUseChristmas;
+    window.CREW_PORTAL_CHRISTMAS_HERO_ACTIVE=shouldUseChristmas;
+    slides=shouldUseChristmas?christmasSlides:regularSlides;
+    activeIndex=0;
+    activeSlide.src=slides[0];
+    nextImage=null;
+    preload(1);
+    return true;
+  }
+
   function showNext(){
+    if(syncSeason()){
+      schedule();
+      return;
+    }
+
     const nextIndex=(activeIndex+1)%slides.length;
     const ready=nextImage&&nextImage.index===nextIndex&&nextImage.image.complete&&nextImage.image.naturalWidth>0;
     if(!ready){
@@ -55,13 +88,28 @@
     schedule();
   }
 
+  function scheduleSeasonSync(){
+    if(!christmasActive)return;
+    const remaining=christmasHeroEnds-Date.now();
+    const delay=Math.min(Math.max(0,remaining)+100,2_147_000_000);
+    window.setTimeout(()=>{
+      if(syncSeason()){
+        schedule();
+        return;
+      }
+      scheduleSeasonSync();
+    },delay);
+  }
+
   preload(1);
   schedule();
+  scheduleSeasonSync();
   document.addEventListener("visibilitychange",()=>{
     if(document.hidden){
       window.clearTimeout(timer);
       return;
     }
+    syncSeason();
     schedule();
   });
 })();
