@@ -3,11 +3,11 @@
   "source": "https://www.taoyuan-airport.com/api/api/thirdparty/park",
   "sourceType": "official-json",
   "contentType": "application/json; charset=utf-8",
-  "updatedAt": "2026-12-10 16:10:28",
-  "fetchedAt": "2026-12-10 16:10:28",
-  "P1": 88,
-  "P2": 187,
-  "P4": 207,
+  "updatedAt": "2026-12-10 16:15:33",
+  "fetchedAt": "2026-12-10 16:15:33",
+  "P1": 98,
+  "P2": 203,
+  "P4": 214,
   "P3": null,
   "P3Available": false
 }
