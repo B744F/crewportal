@@ -1,3 +1,8 @@
+## v8.3.9 — 2026-12-12
+
+- 將 AI 工具區塊的 Kimi K3 替換為 Meta Muse，連結至 `https://muse.ai/`。
+- 同步更新 Portal、Worker、Build 與靜態資產快取版本。
+
 ## v8.3.8 — 2026-12-03
 
 - 更新 PSX NAV DATA 為 AIRAC cycle 2612，有效期間為 2026-11-26 至 2026-12-23，按鈕日期更新為 `Cycle Effective 26-Nov-26`。

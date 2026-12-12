@@ -1,7 +1,7 @@
 {
-  "version": "8.3.8",
-  "build": "20261203-1500",
-  "date": "2026-12-03",
-  "workerVersion": "2.8.99",
-  "label": "Update PSX NAV DATA to AIRAC 2612"
+  "version": "8.3.9",
+  "build": "20261212-2223",
+  "date": "2026-12-12",
+  "workerVersion": "2.8.100",
+  "label": "Replace Kimi K3 with Meta Muse"
 }

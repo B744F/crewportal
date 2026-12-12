@@ -3,13 +3,13 @@
   if(!stage)return;
 
   const regularSlides=[
-    "images/hero.webp?v=20261203-1500",
-    "images/hero-a330-300.webp?v=20261203-1500",
-    "images/hero-b737-800.webp?v=20261203-1500",
-    "images/hero-b777-300er.webp?v=20261203-1500",
-    "images/hero-b787-10.webp?v=20261203-1500",
-    "images/hero-a321neo.webp?v=20261203-1500",
-    "images/hero-a350-1000.webp?v=20261203-1500"
+    "images/hero.webp?v=20261212-2223",
+    "images/hero-a330-300.webp?v=20261212-2223",
+    "images/hero-b737-800.webp?v=20261212-2223",
+    "images/hero-b777-300er.webp?v=20261212-2223",
+    "images/hero-b787-10.webp?v=20261212-2223",
+    "images/hero-a321neo.webp?v=20261212-2223",
+    "images/hero-a350-1000.webp?v=20261212-2223"
   ];
   const christmasSlides=[
     "images/hero-b747-400-christmas.webp?v=20261210-1",

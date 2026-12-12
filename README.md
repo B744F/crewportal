@@ -1,4 +1,4 @@
-# FlightDeck Crew Portal v8.3.8
+# FlightDeck Crew Portal v8.3.9
 
 正式版 FlightDeck Crew Portal。Airport MRT 優先使用桃捷官方各站時刻表快照，桃捷官方即時頁面與 TDX `StationTimeTable` 依序作備援；Airport MRT 卡片下方整合台灣高鐵每日車班，優先讀取台灣高鐵官方時刻表快照，官方即時查詢與 TDX `Rail/THSR/DailyTimetable/Today` 依序作備援，顯示所選車站北上／南下最近 2 班及停靠站。
 
@@ -6,8 +6,8 @@ D-ATIS 依 ICAO 機場代碼分流：美國地區（含阿拉斯加、夏威夷�
 
 ## 版本
 
-- Portal Version：v8.3.8
-- Worker Version：2.8.99
+- Portal Version：v8.3.9
+- Worker Version：2.8.100
 - Timetable Parser：`structured-official`
 
 ## 本版重點
@@ -19,6 +19,7 @@ D-ATIS 依 ICAO 機場代碼分流：美國地區（含阿拉斯加、夏威夷�
 - B744 AI 以未公開連結直接使用，不設組員共用存取碼；手冊索引仍只存放在私有 D1，不提供全文下載。
 - AI每日到達保護上限或服務不可用時，自動降級為只顯示受控文件來源，不產生付費用量，也不自行推測答案。
 - 網頁版 B744 AI 不包含 iOS App 的 ATC 即時航空管制轉錄功能。
+- AI 工具區塊以 Meta Muse 取代 Kimi K3，連結至 `https://muse.ai/`。
 - Visitor Geography 新增「造訪次數」與「造訪時間」排序按鈕，可快速查看造訪最多及最近造訪的國家。
 - 修正手機版高鐵車次時間與車次文字重疊，並改用去背後的台灣高鐵 Logo；北上／南下標題補上前往南港／左營方向。
 - 修正手機版 AIRPORT MRT 與 TAIWAN HSR 車站下拉選單箭頭顏色，改用符合深色背景的淺藍／高鐵橘色箭頭。
