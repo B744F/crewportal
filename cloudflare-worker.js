@@ -1,6 +1,6 @@
 /**
  * Crew Portal API — Cloudflare Worker
- * Version 2.8.100 (Crew Portal v8.3.9)
+ * Version 2.8.101 (Crew Portal v8.3.10)
  *
  * Primary MRT source: daily snapshot of Taoyuan Metro official timetable pages
  * Fallback MRT sources: live Taoyuan Metro official timetable page and TDX
@@ -13,8 +13,8 @@
  *   TDX_CLIENT_SECRET
  */
 
-const PORTAL_VERSION = 'v8.3.9';
-const WORKER_VERSION = '2.8.100';
+const PORTAL_VERSION = 'v8.3.10';
+const WORKER_VERSION = '2.8.101';
 const B744AI_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 const B744AI_DAILY_REQUEST_LIMIT = 25;
 const DEFAULT_FLIGHT_AIRLINE = 'CI';
@@ -102,6 +102,7 @@ const ALLOWED_ORIGINS = new Set([
 let tokenCache = { token: '', expiresAt: 0 };
 const tdxTimetableCache = new Map();
 let mrtSnapshotCache = { loadedAt: 0, serviceDate: '', stations: null };
+let mrtHealthSnapshotCache = { loadedAt: 0, snapshot: null, error: '' };
 let tdxHsrCache = { loadedAt: 0, serviceDate: '', rows: [] };
 const thsrcHsrCache = new Map();
 let thsrcSnapshotCache = { loadedAt: 0, serviceDate: '', stations: null };
@@ -1924,6 +1925,69 @@ async function requestMrtSnapshot(station) {
   };
 }
 
+async function getMrtSnapshotHealth() {
+  const now = taipeiNow();
+  let snapshot = mrtHealthSnapshotCache.snapshot;
+  let error = mrtHealthSnapshotCache.error;
+  if (!snapshot && Date.now() - mrtHealthSnapshotCache.loadedAt < 5 * 60 * 1000) {
+    return {
+      status: 'unavailable',
+      stale: true,
+      serviceDate: null,
+      expectedServiceDate: now.date,
+      fetchedAtUtc: null,
+      ageMinutes: null,
+      error: error || 'snapshot not loaded'
+    };
+  }
+  if (!snapshot || Date.now() - mrtHealthSnapshotCache.loadedAt >= 5 * 60 * 1000) {
+    const previousSnapshot = snapshot;
+    try {
+      const response = await fetchUpstream(MRT_SNAPSHOT_URL, {
+        headers: { Accept: 'application/json' },
+        cf: { cacheTtl: 300, cacheEverything: true }
+      }, 15_000);
+      if (!response.ok) throw new Error(`snapshot request failed (${response.status})`);
+      snapshot = await response.json();
+      error = '';
+      mrtHealthSnapshotCache = { loadedAt: Date.now(), snapshot, error };
+    } catch (fetchError) {
+      error = String(fetchError?.message || fetchError);
+      mrtHealthSnapshotCache = { loadedAt: Date.now(), snapshot: previousSnapshot, error };
+      if (!previousSnapshot) {
+        return {
+          status: 'unavailable',
+          stale: true,
+          serviceDate: null,
+          expectedServiceDate: now.date,
+          fetchedAtUtc: null,
+          ageMinutes: null,
+          error
+        };
+      }
+      snapshot = previousSnapshot;
+    }
+  }
+  const serviceDate = String(snapshot?.serviceDate || '').trim() || null;
+  const fetchedAtUtc = String(snapshot?.fetchedAtUtc || '').trim() || null;
+  const fetchedAtMs = fetchedAtUtc ? Date.parse(fetchedAtUtc) : NaN;
+  const ageMinutes = Number.isNaN(fetchedAtMs)
+    ? null
+    : Math.max(0, Math.floor((Date.now() - fetchedAtMs) / 60_000));
+  const current = serviceDate === now.date;
+  return {
+    status: current ? 'current' : 'stale',
+    stale: !current,
+    source: snapshot?.source || 'Taoyuan Metro official station timetable pages',
+    serviceDate,
+    expectedServiceDate: now.date,
+    fetchedAtUtc,
+    ageMinutes,
+    warning: current ? '' : `snapshot serviceDate ${serviceDate || 'missing'} does not match Taipei date ${now.date}`,
+    fetchError: error || ''
+  };
+}
+
 async function requestOfficialTimetable(station, env, ctx) {
   let snapshotError = null;
   try {
@@ -2346,6 +2410,33 @@ async function handleVisitorStats(request, env) {
   }
 }
 
+async function handleHealth(request, env) {
+  const mrtSnapshot = await getMrtSnapshotHealth();
+  return json(request, {
+    ok: true,
+    service: 'Crew Portal API',
+    version: WORKER_VERSION,
+    workerVersion: WORKER_VERSION,
+    portalVersion: PORTAL_VERSION,
+    timetableSource: 'Taoyuan Metro official timetable snapshot with live official-page and TDX fallback',
+    mrtSnapshot,
+    hsrTimetableSource: 'THSRC official timetable snapshot with live official search and TDX fallback',
+    timetableParser: 'structured-official',
+    flightGateSource: 'Taoyuan Airport official a_flight_v4 feed with ADIP and scheduled TDX fallback',
+    cargoStandSource: 'TPE GOSS public ground-operations data',
+    cargoStandRange: '501-525',
+    atisSources: 'ATIS.info API for US regions; CoffeeTeaOrMe API for RJAA; ATIS.guru for RCTP and elsewhere with 90-minute freshness guard',
+    atisStaleAfterMinutes: 90,
+    visitorStatsConfigured: Boolean(env.CREWPORTAL_VISITOR_STATS),
+    b744AiDatabaseConfigured: Boolean(env.B744AI_DB),
+    b744AiAccessMode: 'unlisted-link',
+    b744AiFreeTierMode: true,
+    tdxCredentialsConfigured: Boolean(env.TDX_CLIENT_ID && env.TDX_CLIENT_SECRET),
+    liveBoardEnabled: false,
+    timestamp: new Date().toISOString()
+  }, { headers: { 'Cache-Control': 'public, max-age=60, s-maxage=60' } });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -2372,26 +2463,7 @@ export default {
     if (url.pathname === '/api/flight-gate') return handleFlightGate(request, env, ctx);
     if (url.pathname === '/api/cargo-stand') return handleCargoStand(request);
     if (url.pathname === '/api/parking' || url.pathname === '/') return handleParking(request);
-    if (url.pathname === '/api/health') return json(request, {
-      ok: true, service: 'Crew Portal API', version: WORKER_VERSION,
-      workerVersion: WORKER_VERSION,
-      portalVersion: PORTAL_VERSION,
-      timetableSource: 'Taoyuan Metro official timetable snapshot with live official-page and TDX fallback',
-      hsrTimetableSource: 'THSRC official timetable snapshot with live official search and TDX fallback',
-      timetableParser: 'structured-official',
-      flightGateSource: 'Taoyuan Airport official a_flight_v4 feed with ADIP and scheduled TDX fallback',
-      cargoStandSource: 'TPE GOSS public ground-operations data',
-      cargoStandRange: '501-525',
-      atisSources: 'ATIS.info API for US regions; CoffeeTeaOrMe API for RJAA; ATIS.guru for RCTP and elsewhere with 90-minute freshness guard',
-      atisStaleAfterMinutes: 90,
-      visitorStatsConfigured: Boolean(env.CREWPORTAL_VISITOR_STATS),
-      b744AiDatabaseConfigured: Boolean(env.B744AI_DB),
-      b744AiAccessMode: 'unlisted-link',
-      b744AiFreeTierMode: true,
-      tdxCredentialsConfigured: Boolean(env.TDX_CLIENT_ID && env.TDX_CLIENT_SECRET),
-      liveBoardEnabled: false,
-      timestamp: new Date().toISOString()
-    });
+    if (url.pathname === '/api/health') return handleHealth(request, env);
     return json(request, { ok: false, error: 'Not found' }, { status: 404 });
   }
 };

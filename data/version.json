@@ -1,7 +1,7 @@
 {
-  "version": "8.3.9",
-  "build": "20261212-2223",
-  "date": "2026-12-12",
-  "workerVersion": "2.8.100",
-  "label": "Replace Kimi K3 with Meta Muse"
+  "version": "8.3.10",
+  "build": "20261213-1221",
+  "date": "2026-12-13",
+  "workerVersion": "2.8.101",
+  "label": "Improve Airport MRT snapshot monitoring"
 }
