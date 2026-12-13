@@ -1,6 +1,6 @@
 /**
  * Crew Portal API — Cloudflare Worker
- * Version 2.8.101 (Crew Portal v8.3.10)
+ * Version 2.8.102 (Crew Portal v8.3.11)
  *
  * Primary MRT source: daily snapshot of Taoyuan Metro official timetable pages
  * Fallback MRT sources: live Taoyuan Metro official timetable page and TDX
@@ -13,8 +13,8 @@
  *   TDX_CLIENT_SECRET
  */
 
-const PORTAL_VERSION = 'v8.3.10';
-const WORKER_VERSION = '2.8.101';
+const PORTAL_VERSION = 'v8.3.11';
+const WORKER_VERSION = '2.8.102';
 const B744AI_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 const B744AI_DAILY_REQUEST_LIMIT = 25;
 const DEFAULT_FLIGHT_AIRLINE = 'CI';
@@ -1901,7 +1901,8 @@ async function requestTdxTimetable(station, token, ctx) {
 async function requestMrtSnapshot(station) {
   const now = taipeiNow();
   if (!mrtSnapshotCache.stations || mrtSnapshotCache.serviceDate !== now.date || Date.now() - mrtSnapshotCache.loadedAt >= 5 * 60 * 1000) {
-    const response = await fetchUpstream(MRT_SNAPSHOT_URL, {
+    const snapshotUrl = `${MRT_SNAPSHOT_URL}?v=${Math.floor(Date.now() / (5 * 60 * 1000))}`;
+    const response = await fetchUpstream(snapshotUrl, {
       headers: { Accept: 'application/json' },
       cf: { cacheTtl: 300, cacheEverything: true }
     }, 15_000);
@@ -1943,7 +1944,8 @@ async function getMrtSnapshotHealth() {
   if (!snapshot || Date.now() - mrtHealthSnapshotCache.loadedAt >= 5 * 60 * 1000) {
     const previousSnapshot = snapshot;
     try {
-      const response = await fetchUpstream(MRT_SNAPSHOT_URL, {
+      const snapshotUrl = `${MRT_SNAPSHOT_URL}?v=${Math.floor(Date.now() / (5 * 60 * 1000))}`;
+      const response = await fetchUpstream(snapshotUrl, {
         headers: { Accept: 'application/json' },
         cf: { cacheTtl: 300, cacheEverything: true }
       }, 15_000);
