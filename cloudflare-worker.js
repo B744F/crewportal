@@ -1,6 +1,6 @@
 /**
  * Crew Portal API — Cloudflare Worker
- * Version 2.8.102 (Crew Portal v8.3.11)
+ * Version 2.8.103 (Crew Portal v8.3.12)
  *
  * Primary MRT source: daily snapshot of Taoyuan Metro official timetable pages
  * Fallback MRT sources: live Taoyuan Metro official timetable page and TDX
@@ -13,8 +13,8 @@
  *   TDX_CLIENT_SECRET
  */
 
-const PORTAL_VERSION = 'v8.3.11';
-const WORKER_VERSION = '2.8.102';
+const PORTAL_VERSION = 'v8.3.12';
+const WORKER_VERSION = '2.8.103';
 const B744AI_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 const B744AI_DAILY_REQUEST_LIMIT = 25;
 const DEFAULT_FLIGHT_AIRLINE = 'CI';
@@ -40,7 +40,7 @@ const TDX_THSR_DAILY_TIMETABLE_ROOT = 'https://tdx.transportdata.tw/api/basic/v2
 const THSRC_SNAPSHOT_URL = 'https://raw.githubusercontent.com/B744F/crewportal/main/data/hsr-timetable.json';
 const THSRC_SEARCH_URL = 'https://www.thsrc.com.tw/TimeTable/Search';
 const THSRC_SOURCE_PAGE = 'https://www.thsrc.com.tw/ArticleContent/a3b630bb-1066-4352-a1ef-58c7b4e8ef7c';
-const MRT_SNAPSHOT_URL = 'https://raw.githubusercontent.com/B744F/crewportal/main/data/mrt-timetable.json';
+const MRT_SNAPSHOT_URL = 'https://github.com/B744F/crewportal/raw/refs/heads/main/data/mrt-timetable.json';
 const TDX_AIRPORT_FIDS_ROOT = 'https://tdx.transportdata.tw/api/basic/v2/Air/FIDS/Airport';
 const ATIS_INFO_API = 'https://atis.info/api';
 const ATIS_INFO_PAGE = 'https://atis.info';

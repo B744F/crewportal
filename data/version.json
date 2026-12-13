@@ -1,7 +1,7 @@
 {
-  "version": "8.3.11",
-  "build": "20261213-1232",
+  "version": "8.3.12",
+  "build": "20261213-1238",
   "date": "2026-12-13",
-  "workerVersion": "2.8.102",
-  "label": "Refresh Airport MRT snapshot cache windows"
+  "workerVersion": "2.8.103",
+  "label": "Use current Airport MRT snapshot source"
 }
