@@ -2,19 +2,19 @@
   "schemaVersion": 14,
   "source": "https://radio.arinc.net/pacific/",
   "proxy": "https://arinc-proxy.201505-login.workers.dev/",
-  "validFrom": "Dec. 26, 2026, 1300Z",
-  "validFromUtc": "2026-12-26T13:00:00Z",
-  "fetchedAtUtc": "2026-12-26T14:14:23Z",
+  "validFrom": "Dec. 26, 2026, 1900Z",
+  "validFromUtc": "2026-12-26T19:00:00Z",
+  "fetchedAtUtc": "2026-12-26T18:54:23Z",
   "northAmericaAsia": {
-    "primary": 5574,
-    "secondary": 3413
+    "primary": 11282,
+    "secondary": 13288
   },
   "alaskaNorthPacific": {
-    "primary": 6673,
-    "secondary": 5667
+    "primary": 17946,
+    "secondary": 13339
   },
   "guamArea": {
-    "primary": 6532,
-    "secondary": 3455
+    "primary": 17904,
+    "secondary": 11384
   }
 }
