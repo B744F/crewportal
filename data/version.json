@@ -1,7 +1,7 @@
 {
-  "version": "8.3.12",
-  "build": "20261213-1238",
-  "date": "2026-12-13",
+  "version": "8.3.13",
+  "build": "20261227-1723",
+  "date": "2026-12-27",
   "workerVersion": "2.8.103",
-  "label": "Use current Airport MRT snapshot source"
+  "label": "Update PSX NAV DATA to AIRAC 2613"
 }

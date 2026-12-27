@@ -1,3 +1,8 @@
+## v8.3.13 — 2026-12-27
+
+- 更新 PSX NAV DATA 為 AIRAC cycle 2613，有效期間為 2026-12-24 至 2027-01-20，按鈕日期更新為 `Cycle Effective 24-Dec-26`。
+- 保留既有 Google Drive 單檔公開唯讀連結，按下按鈕後直接下載 `AIRAC.zip`。
+
 ## v8.3.12 — 2026-12-13
 
 - 修正機捷快照來源：改用 GitHub 原始檔入口，避開 `raw.githubusercontent.com` 固定分支網址在邊緣節點長時間保留舊資料的問題。

@@ -1,4 +1,4 @@
-# FlightDeck Crew Portal v8.3.12 部署
+# FlightDeck Crew Portal v8.3.13 部署
 
 ## 部署內容
 
@@ -16,7 +16,7 @@
 
 ```json
 {
-  "portalVersion": "v8.3.12",
+  "portalVersion": "v8.3.13",
   "workerVersion": "2.8.103",
   "timetableParser": "structured-official"
 }
