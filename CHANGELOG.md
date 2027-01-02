@@ -1,3 +1,8 @@
+## v8.3.14 — 2027-01-02
+
+- 「生活 / 工具」新增 Watched Earth 按鈕，連結至 `https://www.watched.earth/`，項目數更新為 4 Apps。
+- 同步更新 Portal、Build 與靜態資產快取版本，Worker 功能及版本維持不變。
+
 ## v8.3.13 — 2026-12-27
 
 - 更新 PSX NAV DATA 為 AIRAC cycle 2613，有效期間為 2026-12-24 至 2027-01-20，按鈕日期更新為 `Cycle Effective 24-Dec-26`。

@@ -1,7 +1,7 @@
 {
-  "version": "8.3.13",
-  "build": "20261227-1723",
-  "date": "2026-12-27",
+  "version": "8.3.14",
+  "build": "20270102-1501",
+  "date": "2027-01-02",
   "workerVersion": "2.8.103",
-  "label": "Update PSX NAV DATA to AIRAC 2613"
+  "label": "Add Watched Earth to Tools & Resources"
 }
